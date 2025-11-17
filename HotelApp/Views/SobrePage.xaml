@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Views.SobrePage"
+             Title="Sobre"
+             BackgroundColor="Black">
+             
+
+    <VerticalStackLayout Padding="14" Spacing="16" HorizontalOptions="Start">
+        <Label Text="SOBRE O APLICATIVO" FontSize="15" FontAttributes="Bold" HorizontalTextAlignment="Start" />
+        <Label Text="DESENVOLVEDOR /// JOSÉ RENATO NASCIMENTO DEL BIANCO" FontSize="12" />
+        <Label Text="ANO DE DESENVOLVIMENTO /// 2025" FontSize="12" />
+        <Label Text="Aplicativo desenvolvido para fins educacionais na matéria DSII." FontSize="16" TextColor="Gray" />
+    </VerticalStackLayout>
+</ContentPage>
+

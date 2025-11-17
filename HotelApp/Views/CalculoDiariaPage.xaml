@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             x:Class="HotelApp.Views.CalculoDiariaPage"
+             Title="Cálculo da Diária"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Título -->
+            <Label Text="Cálculo da Diária" FontSize="24" FontAttributes="Bold" />
+
+            <!-- Adultos -->
+            <Frame Padding="12" BorderColor="#ddd" CornerRadius="8">
+                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto">
+                    <Label Text="Adultos:" VerticalTextAlignment="Center" />
+                    <Label x:Name="AdultsValueLabel" Grid.Column="1" Text="1" 
+                 HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="18" />
+                    <HorizontalStackLayout Grid.Column="2" Spacing="8">
+                        <Button Text="−" WidthRequest="40" Clicked="OnAdultsMinus" />
+                        <Button Text="+" WidthRequest="40" Clicked="OnAdultsPlus" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Crianças -->
+            <Frame Padding="12" BorderColor="#ddd" CornerRadius="8">
+                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto">
+                    <Label Text="Crianças:" VerticalTextAlignment="Center" />
+                    <Label x:Name="ChildrenValueLabel" Grid.Column="1" Text="0" 
+                 HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="18" />
+                    <HorizontalStackLayout Grid.Column="2" Spacing="8">
+                        <Button Text="−" WidthRequest="40" Clicked="OnChildrenMinus" />
+                        <Button Text="+" WidthRequest="40" Clicked="OnChildrenPlus" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Escolha da suíte -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Escolha sua Suíte" FontAttributes="Bold" />
+                <Picker x:Name="SuitePicker" Title="Selecione sua Acomodação" />
+            </VerticalStackLayout>
+
+            <!-- Período da estadia -->
+            <Frame Padding="12" BorderColor="#ddd" CornerRadius="8">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                    <Label Text="Período da Estadia" Grid.ColumnSpan="2" FontAttributes="Bold" />
+                    <VerticalStackLayout Grid.Row="1">
+                        <Label Text="Check-in" />
+                        <DatePicker x:Name="CheckInPicker" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="Check-out" />
+                        <DatePicker x:Name="CheckOutPicker" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Resumo e total -->
+            <Frame Padding="12" BorderColor="#ddd" CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="SummaryLabel" Text="Selecione opções para ver o resumo." />
+                    <Label x:Name="TotalLabel" Text="Total: R$ 0,00" FontSize="20" FontAttributes="Bold" />
+                    <Button Text="Reservar" x:Name="ReserveButton" Clicked="OnReserve" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
